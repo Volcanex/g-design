@@ -20,7 +20,10 @@
   };
   try {
     const t = localStorage.getItem("g-theme");
-    if (t && t !== "dark") document.documentElement.setAttribute("data-theme", t);
+    /* a saved choice beats the page default either way: a page whose html says
+       data-theme="light" must still open dark for a reader who picked dark */
+    if (t === "dark") document.documentElement.removeAttribute("data-theme");
+    else if (t) document.documentElement.setAttribute("data-theme", t);
     if (localStorage.getItem("g-density") === "compact")
       document.documentElement.setAttribute("data-density", "compact");
   } catch {}
