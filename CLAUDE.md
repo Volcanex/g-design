@@ -1,8 +1,9 @@
 # g-design
 
 Was `g-system` until 2026-10-09; G-System now names the whole supersystem.
-The manifest id, the `design = "g-system@<version>"` label and the
-`g-system` compat symlink on h keep the old name. The CSS
+The manifest id and the `g-system` compat symlink on h keep the old name;
+consumers declare `design = "g-design@<version>"` (crawlers still read an old
+`g-system@` label as g-design). The CSS
 prefixes, custom element names and file names (`g.css`, `g-ui.js`,
 `g-admin.*`) never carried it. The one package name that did,
 `@g-system/ui-react`, is now `@g-design/ui-react`, and nothing outside
@@ -50,9 +51,9 @@ One command vendors the built assets into a consumer:
 That copies `g.css`, `g-ui.js`, `fonts/` and `brand/` (the g mark) (stamped with the version) into
 the target. The consumer links two files and is done. Copying is deliberate:
 no runtime coupling back to this repo, the redundancy is safe. Re-run to
-update. Declare `design = "g-system@<version>"` in the consumer's
-`[tool.gcore]`: the label keeps the old name because the lineage graph
-links it to the `g-system` manifest id.
+update. Declare `design = "g-design@<version>"` in the consumer's
+`[tool.gcore]`: the graph resolves the repo name to the `g-system` manifest
+id, and the no-copies check (gp-core `gcore_copies`) compares it with the stamp.
 
 **The component hierarchy is not a suggestion.** When designing with
 g-design, in strict order:
