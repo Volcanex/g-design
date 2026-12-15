@@ -20,6 +20,27 @@ set; `packages/g-brand` the g mark (logo and app icon); `packages/g-ui` the fram
 fragments); `packages/g-ui-react` the React layer; `packages/g-ui-swift` the SwiftUI layer (`GDesignUI`, used by the native apps); `apps/docs`
 demonstrates it.
 
+## Surface
+
+g-design is a library under the G-System library contract. What it offers
+consumers is exactly this; everything else in the repo is internal and may
+change without notice.
+
+- The packages under `packages/`: `g-tokens` (design tokens and fonts),
+  `g-ui` (framework-free `g.css` and `g-ui.js`, its component fragments and
+  the separate `g-admin.js|css` overlay), `g-ui-preact` (the app shell kit),
+  `g-ui-react`, `g-ui-swift` (`GDesignUI`), `g-icons` and `g-brand` (the g mark).
+- `scripts/vendor.mjs <dir>`: copies `g.css`, `g-ui.js`, `g-admin.css`,
+  `g-admin.js`, `fonts/` and `brand/` into a consumer, each text file stamped
+  `/* g-design@<version>, vendored, do not edit. ... */`.
+- `scripts/vendor-preact.mjs <dir>`: copies the g-ui-preact sources, stamped
+  `/* g-design@<version> g-ui-preact, vendored, ... */`.
+
+Releases are tagged `vX.Y.Z` with an entry in `CHANGELOG.md`; the version
+lives in `pyproject.toml` and is what the stamp prints. Consumers vendor from
+a checkout of a tagged release (never from an untagged main) and declare it
+in their `[tool.gcore]` as `design = "g-design@X.Y.Z"` (or in `libs`).
+
 ## Using g-design in a project
 
 One command vendors the built assets into a consumer:
