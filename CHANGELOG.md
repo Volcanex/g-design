@@ -2,6 +2,10 @@
 
 Newest first. Consumers vendor a tagged release (`vX.Y.Z`) and declare it in their pyproject.
 
+## 1.10.1
+
+The "optional" hint on a field label (`.label .optional`) takes `--text-secondary` instead of `--text-placeholder`, so it clears AA as text in both themes (it measured 3.3:1 light and 3.46:1 dark). Re-vendor to pick it up; no markup changes.
+
 ## 1.10.0
 
 The slider thumb sits centred on its rail under a coarse pointer. A saved dark theme is restored on pages whose html defaults to light. Under reduced motion each loop runs once, so the spinner no longer strobes. The phone dock material is denser, so the page under it reads as a tint. Re-vendor to pick these up; no markup changes.
