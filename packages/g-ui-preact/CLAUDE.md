@@ -70,6 +70,9 @@ Copies `src/` into the consumer, each file stamped with the g-design version.
 Copying is deliberate, as with `vendor.mjs`: no runtime coupling back. The
 JS is ESM source with bare `preact`, `preact/hooks` and `htm` imports, so it
 needs a bundler (esbuild in Studio) or an import map, and no build step here.
+It targets Preact 11 (peer `^11.0.0`), so it keeps to what 11 still does in core:
+styles as strings (core no longer adds `px` to a number), refs on DOM elements only
+(a ref on a component is now passed through as a prop) and no `defaultProps`.
 Not wired into `scripts/build.mjs`; there is nothing to build.
 
 The app wires itself in at startup:

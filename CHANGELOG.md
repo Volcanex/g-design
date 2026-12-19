@@ -2,6 +2,10 @@
 
 Newest first. Consumers vendor a tagged release (`vX.Y.Z`) and declare it in their pyproject.
 
+## 1.11.0
+
+g-ui-preact targets Preact 11 (peer `preact ^11.0.0`, with `@preact/signals` 2.11.4 or later where an app uses signals). The kit's source is unchanged: it already sets styles as strings, puts refs on DOM elements only and uses no `defaultProps`, which are the Preact 11 changes that bite. Re-vendor, and move the app's own Preact pin to 11 in the same change.
+
 ## 1.10.1
 
 The "optional" hint on a field label (`.label .optional`) takes `--text-secondary` instead of `--text-placeholder`, so it clears AA as text in both themes (it measured 3.3:1 light and 3.46:1 dark). Re-vendor to pick it up; no markup changes.

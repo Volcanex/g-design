@@ -7,6 +7,6 @@
   "main": "src/index.js",
   "peerDependencies": {
     "htm": "^3.1.1",
-    "preact": "^10.0.0"
+    "preact": "^11.0.0"
   }
 }
